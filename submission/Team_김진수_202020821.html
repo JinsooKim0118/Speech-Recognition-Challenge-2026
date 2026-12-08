@@ -110,13 +110,13 @@ footer { margin-top: 56px; padding: 26px 0; background: var(--hero); color: var(
 <div class="eyebrow">Ajou University · Speech Recognition Challenge 2026</div>
 <h1>K-Num<span>ASR</span></h1>
 <p class="sub">한국어 숫자 발화 음성인식 벤치마크</p>
-<p class="lead">전화번호, 계좌번호, 금액, 날짜·시간, 고유어 수량 표현이 들어간 한국어 음성을 듣고 숫자를 한 자리도 틀리지 않게 받아쓰는 Challenge입니다. 문자 오류율이 아니라 숫자 단위의 완전 일치로 평가합니다.</p>
+<p class="lead">전화번호, 계좌번호, 금액, 날짜·시간, 고유어 수량 표현이 들어간 한국어 음성을 듣고 숫자를 한 자리도 틀리지 않게 받아쓰는 Challenge입니다. 문자 오류율이 아니라 숫자 <strong>값</strong>의 완전 일치로 평가합니다. <code>6,700만 원</code>과 <code>67,000,000원</code>은 같은 답이고, 한 자리라도 다르면 오답입니다.</p>
 <div class="facts">
 <div class="fact"><div class="k">Team</div><div class="v">Team 김진수</div></div>
 <div class="fact"><div class="k">Members</div><div class="v">김진수</div></div>
-<div class="fact"><div class="k">Primary Metric</div><div class="v">NEM (Numeric Exact Match) ↑</div></div>
+<div class="fact"><div class="k">Primary Metric</div><div class="v">NEM (Value Numeric Exact Match) ↑</div></div>
 <div class="fact"><div class="k">Evaluation Set</div><div class="v">436 utterances</div></div>
-<div class="fact"><div class="k">Best System</div><div class="v">whisper-large-v3-turbo + NumPrompt + K-ITN · NEM 84.9</div></div>
+<div class="fact"><div class="k">Best System</div><div class="v">whisper-large-v3-turbo + NumPrompt + K-ITN · NEM 91.1</div></div>
 </div>
 <div class="btns">
 <a class="btn btn-main" href="https://github.com/JinsooKim0118/K-NumASR" target="_blank" rel="noopener">GitHub Repository ↗</a>
@@ -143,16 +143,16 @@ footer { margin-top: 56px; padding: 26px 0; background: var(--hero); color: var(
 <div class="card">
 <p>콜센터 상담, 은행 ARS, 예약 시스템처럼 음성인식이 실제로 쓰이는 곳에서 가장 중요한 정보는 숫자입니다. 그런데 한국어 숫자 발화는 음성인식에 특히 까다롭습니다. 같은 숫자도 <strong>한자어</strong>(삼, 십오)와 <strong>고유어</strong>(세, 열다섯)로 읽히고, 전화번호는 <strong>자릿수 단위</strong>(공일공)로, 금액은 <strong>만·억 단위</strong>(삼만 오천)로 읽힙니다. 6월과 10월은 <strong>유월, 시월</strong>처럼 불규칙하게 읽습니다.</p>
 <p>기존 벤치마크는 CER(문자 오류율)로 평가하기 때문에, 계좌번호 한 자리가 틀려도 거의 감점되지 않습니다. 하지만 실제로는 송금이 실패하는 치명적인 오류입니다. K-NumASR은 숫자가 포함된 한국어 발화만 모은 평가 세트와 숫자 단위의 엄격한 지표로 이 문제를 측정합니다.</p>
-<div class="callout"><strong>목표</strong> · 숫자가 포함된 한국어 음성을 입력받아, 숫자를 아라비아 숫자로 정확히 표기한 전사문을 출력하는 시스템을 만들고 NEM으로 비교합니다.</div>
+<div class="callout"><strong>목표</strong> · 숫자가 포함된 한국어 음성을 입력받아 숫자의 값을 정확히 받아쓴 전사문을 출력하는 시스템을 만들고 NEM으로 비교합니다. 숫자를 바로 시스템에 넣을 수 있는 아라비아 숫자 표기로 썼는지는 보조 지표 NEM_strict로 따로 봅니다.</div>
 </div>
 <h3>같은 음성, 세 가지 출력</h3>
 <p class="note" style="margin-top:0">음성: “계좌번호는 삼삼공일 이이 오칠팔구예요” · 정답: <code>3301-22-5789</code></p>
 <div class="compare">
-<div class="cmp"><div class="who">모델 A</div><div class="out">3301-22-5789</div><span class="tag tag-ok">CER 0% · NEM 정답</span></div>
+<div class="cmp"><div class="who">모델 A</div><div class="out">3301-22-5789</div><span class="tag tag-ok">NEM 정답</span> <span class="tag tag-ok">NEM_strict 정답</span></div>
 <div class="cmp"><div class="who">모델 B</div><div class="out">3301-22-5781</div><span class="tag tag-bad">한 자리 오류 · NEM 오답</span></div>
-<div class="cmp"><div class="who">모델 C</div><div class="out">삼삼공일 이이 오칠팔구</div><span class="tag tag-bad">소리는 맞음 · 표기 실패</span></div>
+<div class="cmp"><div class="who">모델 C</div><div class="out">삼삼공일 이이 오칠팔구</div><span class="tag tag-ok">값은 맞음 · NEM 정답</span> <span class="tag tag-bad">NEM_strict 오답</span></div>
 </div>
-<p class="note">모델 B는 CER로는 거의 만점이지만 실제로는 실패입니다. 모델 C는 잘못 들은 것이 아니라 숫자 표기 변환(ITN)에 실패한 경우로, K-NumASR은 두 경우를 구분해서 진단합니다.</p>
+<p class="note">모델 B는 CER로는 거의 만점이지만 송금은 실패합니다. 모델 C는 계좌번호를 정확히 들었고 한글로 썼을 뿐입니다. 송금 성공을 가르는 것은 값이므로 주 지표 NEM은 C를 정답으로 보고, 아라비아 숫자 표기가 아니라는 점은 NEM_strict에서 따로 드러납니다. K-NumASR은 “잘못 들은 오류”와 “표기만 다른 출력”을 구분합니다.</p>
 </section>
 
 <section id="pipeline">
@@ -165,12 +165,12 @@ footer { margin-top: 56px; padding: 26px 0; background: var(--hero); color: var(
 <div class="arrow">→</div>
 <div class="step"><span class="n">3</span><div class="t">숫자 표기 처리</div><div class="d">선택 사항: NumPrompt로 디코딩 유도, K-ITN으로 후처리</div></div>
 <div class="arrow">→</div>
-<div class="step"><span class="n">4</span><div class="t">채점</div><div class="d">숫자열 추출 → NEM, DER, CER, NEM-norm 계산 → 리더보드</div></div>
+<div class="step"><span class="n">4</span><div class="t">채점</div><div class="d">정답 숫자 값과 대조 → NEM, NEM_strict, ItemAcc, DER, CER 계산 → 리더보드</div></div>
 </div>
 <div class="card" style="margin-top:14px">
 <p style="margin-top:0"><strong>Input</strong> · 숫자가 포함된 한국어 발화 (16 kHz mono)</p>
-<p><strong>Output</strong> · 숫자를 아라비아 숫자로 표기한 한국어 전사문 (예: <code>오후 3시 20분</code>, <code>35,000원</code>, <code>23살</code>)</p>
-<p style="margin-bottom:0"><strong>Rule</strong> · 평가 세트를 학습에 사용하면 안 됩니다. 숫자 사이의 구분자(<code>-</code> <code>,</code> <code>.</code> <code>:</code> 공백)는 채점에서 무시합니다.</p>
+<p><strong>Output</strong> · 한국어 전사문. 숫자 표기는 자유롭지만 아라비아 숫자 표기를 권장합니다 (예: <code>오후 3시 20분</code>, <code>35,000원</code>, <code>23살</code>).</p>
+<p style="margin-bottom:0"><strong>Rule</strong> · 평가 세트를 학습에 사용하면 안 됩니다. 숫자는 값으로 채점합니다. 금액·연도·수량은 숫자 값으로, 전화번호·계좌번호는 자릿수 열로 비교하므로 구분자(<code>-</code>, 공백)와 읽기 방식(<code>공일공</code>)은 상관없습니다.</p>
 </div>
 </section>
 
@@ -184,10 +184,11 @@ footer { margin-top: 56px; padding: 26px 0; background: var(--hero); color: var(
 </div>
 <h3>Proposed</h3>
 <div class="grid3">
-<div class="method"><div class="head">K-ITN <span class="tag tag-prop">Proposed</span></div><p>한국어 숫자 표현을 아라비아 숫자로 바꾸는 규칙 기반 후처리입니다. 한자어(삼만 오천 원 → 35000원), 고유어(스물세 살 → 23살), 자릿수 읽기(공일공 → 010), 혼합 표기(3만 5천 → 35000), 유월·시월을 처리하고, 이분·이번처럼 숫자로 오인되기 쉬운 단어는 예외 처리합니다.</p></div>
-<div class="method"><div class="head">NumPrompt <span class="tag tag-prop">Proposed</span></div><p>Whisper의 <code>prompt_ids</code>에 숫자 표기 예시 문장(전화번호, 계좌, 금액, 날짜)을 넣어, 추가 학습 없이 디코더가 쓰기형 숫자를 출력하도록 유도합니다.</p></div>
+<div class="method"><div class="head">K-ITN <span class="tag tag-prop">Proposed</span></div><p>한국어 숫자 표현을 아라비아 숫자로 바꾸는 규칙 기반 후처리입니다. 한자어(삼만 오천 원 → 35000원), 고유어(스물세 살 → 23살, 열 다섯 개 → 15개), 자릿수 읽기(공일공 → 010), 혼합 표기(3만 5천 → 35000), 유월·시월을 처리하고, 이분·이번·만나요처럼 숫자로 오인되기 쉬운 단어는 예외 처리합니다. 원칙은 <strong>값은 바꾸지 않고 표기만 바꾸는 것</strong>입니다.</p></div>
+<div class="method"><div class="head">NumPrompt <span class="tag tag-prop">Proposed</span></div><p>Whisper의 <code>prompt_ids</code>에 숫자 표기 예시 문장 한 줄(전화번호, 계좌, 금액, 날짜)을 넣어, 추가 학습 없이 디코더가 쓰기형 숫자를 출력하도록 유도합니다. 프롬프트는 짧게 고정하고 늘리지 않습니다.</p></div>
 <div class="method"><div class="head">NumPrompt + K-ITN <span class="tag tag-prop">Proposed</span></div><p>디코딩 단계의 유도와 후처리 단계의 보정을 결합합니다. 모든 Baseline에도 K-ITN을 적용한 결과를 함께 보고해 후처리 효과를 분리합니다.</p></div>
 </div>
+<div class="callout" style="margin-top:14px"><strong>설계 원칙 · 규칙은 쌓고, 프롬프트는 고정한다</strong><br>숫자 변환은 정답이 하나로 정해진 문제입니다. 그래서 새 오류 사례가 나오면 규칙을 하나씩 추가하는 규칙 기반 K-ITN으로 처리하고, 같은 입력에는 항상 같은 출력을 냅니다. 반대로 LLM이나 프롬프트에 기준을 계속 덧붙이면 지시가 복잡해지기만 하고 출력은 오히려 불안정해지기 때문에, NumPrompt는 짧은 예시 한 줄로 고정했습니다. 규칙을 추가해도 기존 결과가 망가지지 않도록 회귀 테스트(<code>tests/test_itn.py</code>)가 모든 예측에 K-ITN을 적용해, 맞던 숫자 값을 하나라도 잃으면 실패하게 했습니다.</div>
 </section>
 
 <section id="dataset">
@@ -216,7 +217,7 @@ footer { margin-top: 56px; padding: 26px 0; background: var(--hero); color: var(
 </div>
 <div class="cat">
 <div class="cat-head"><span class="cat-name">금액</span><span class="cat-key">amount</span></div>
-<p>백 원부터 억 단위까지의 금액입니다. 만·억 단위 한자어 수사와 쉼표 표기가 필요합니다.</p>
+<p>백 원부터 억 단위까지의 금액입니다. 만·억 단위 한자어 수사로 읽으며, <code>4,700원</code>, <code>4700원</code>, <code>사천칠백 원</code> 모두 같은 값입니다.</p>
 <div class="pair"><span class="lab">발음</span><span>이번 달 관리비는 사천칠백 원이 나왔어요.</span></div>
 <div class="pair"><span class="lab">정답</span><span class="mono">이번 달 관리비는 4,700원이 나왔어요.</span></div>
 </div>
@@ -234,6 +235,7 @@ footer { margin-top: 56px; padding: 26px 0; background: var(--hero); color: var(
 </div>
 </div>
 <p class="note">정답은 쓰기형, TTS 입력은 코드로 생성한 발음형입니다. 발음을 직접 통제하기 때문에 TTS가 숫자를 임의로 읽어 정답과 어긋나는 문제를 막습니다. 모든 문장은 <code>seed=2026</code>으로 재현됩니다. 모든 음성은 16 kHz mono FLAC으로 저장했습니다.</p>
+<p class="note">채점용 정답 숫자 값은 <code>data/*/numbers.jsonl</code>에 발화별로 저장했습니다. 합성 세트는 쓰기형 정답에서 자동으로 만들었고, FLEURS는 자동 추출 결과를 모두 검토해 정답 문장에 한글로 적힌 수(<code>다섯 번째</code>)와 화자가 읽지 않은 괄호 안 환산치(<code>(50 mi)</code>)를 선택 항목으로 지정했습니다(9문장).</p>
 </section>
 
 <section id="evaluation">
@@ -242,13 +244,20 @@ footer { margin-top: 56px; padding: 26px 0; background: var(--hero); color: var(
 <div class="table-wrap"><table>
 <thead><tr><th>Metric</th><th>Role</th><th>Calculation</th></tr></thead>
 <tbody>
-<tr><td><strong>NEM ↑</strong></td><td>Primary</td><td>발화 안의 모든 숫자열이 정답과 순서까지 완전히 일치한 발화의 비율</td></tr>
-<tr><td>DER ↓</td><td>Digit-level</td><td>숫자만 이어 붙인 문자열의 편집 거리 ÷ 정답 숫자 개수</td></tr>
+<tr><td><strong>NEM ↑</strong></td><td>Primary</td><td>발화 안의 모든 정답 숫자를 <strong>값으로</strong> 맞히고, 정답에 없는 숫자를 덧붙이지 않은 발화의 비율</td></tr>
+<tr><td>NEM_strict ↑</td><td>Format</td><td>예측의 아라비아 숫자열이 정답 표기와 그대로 일치한 발화의 비율. 출력을 변환 없이 바로 시스템에 넣을 수 있는지를 봅니다</td></tr>
+<tr><td>ItemAcc ↑</td><td>Item-level</td><td>정답 숫자 항목 단위의 정확도 (한 발화 안에서 일부만 맞힌 경우를 반영)</td></tr>
+<tr><td>DER ↓</td><td>Digit-level</td><td>숫자만 이어 붙인 문자열의 편집 거리 ÷ 정답 숫자 개수 (표기 기준)</td></tr>
 <tr><td>CER ↓</td><td>Reference</td><td>문장부호와 공백을 제거한 문자 단위 오류율 (기존 지표와의 비교용)</td></tr>
-<tr><td>NEM-norm ↑</td><td>Diagnostic</td><td>정답과 예측 모두에 K-ITN을 적용해 표기 방식을 통일한 뒤 계산한 NEM. NEM과의 차이가 “들었지만 표기하지 못한” 비율</td></tr>
 </tbody></table></div>
 <div class="card" style="margin-top:14px">
-<p style="margin-top:0"><strong>정규화 규칙</strong> · 유니코드 NFKC 정규화 후, 숫자와 숫자 사이의 구분자(<code>-</code> <code>,</code> <code>.</code> <code>:</code> <code>/</code> 공백)를 제거하고 숫자열을 추출합니다. 따라서 <code>010-1234-5678</code>과 <code>010 1234 5678</code>은 같은 답으로 봅니다.</p>
+<p style="margin-top:0"><strong>값 기준 채점</strong> · 발화마다 정답 숫자를 값으로 기록해 두고(<code>67000000</code>, 전화번호는 <code>01058813998</code>), 각 값을 그 값의 모든 한국어 표기를 받아들이는 패턴으로 펼친 뒤 예측문에서 순서대로 찾습니다. 아라비아 숫자, 자릿수 쉼표, 만·억 혼합 표기, 한자어·고유어 수사(띄어쓰기 무관), 유월·시월, 자릿수 읽기를 모두 인정합니다.</p>
+<div class="compare" style="margin:0 0 14px">
+<div class="cmp"><div class="who">정답 <code>67,000,000원</code></div><div class="out">6,700만 원 · 6천7백만원 · 육천 칠백 만 원</div><span class="tag tag-ok">정답</span></div>
+<div class="cmp"><div class="who">정답 <code>67,000,000원</code></div><div class="out">670만 원 · 6,700만 5천 원</div><span class="tag tag-bad">오답</span></div>
+<div class="cmp"><div class="who">정답 <code>6마일</code></div><div class="out">6만일 (= 60000)</div><span class="tag tag-bad">오답</span></div>
+</div>
+<p><strong>오탐 방지</strong> · <code>이</code>, <code>세</code>, <code>오</code>처럼 짧은 한글 수는 바로 뒤에 단위(개, 명, 시, 원, 퍼센트 등)가 올 때만 숫자로 인정합니다. 숫자 앞뒤로 다른 숫자가 이어지면(<code>33만 5000</code>) 일치로 보지 않고, 매칭 후 아라비아 숫자가 남으면 오답입니다. 평가기는 K-ITN을 사용하지 않으므로, 제안 방법과 채점 기준이 서로 독립입니다.</p>
 <p style="margin-bottom:0"><strong>공정성</strong> · 모든 시스템은 같은 평가 음성, 같은 디코딩 설정(언어 <code>ko</code>, greedy decoding, fp16, Colab GPU), 같은 채점 코드(<code>scripts/evaluate.py</code>)로 평가했습니다.</p>
 </div>
 </section>
@@ -257,60 +266,60 @@ footer { margin-top: 56px; padding: 26px 0; background: var(--hero); color: var(
 <div class="sec-no">06 · RESULTS</div>
 <h2>Leaderboard</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>Rank</th><th>System</th><th>NEM ↑</th><th>NEM Syn ↑</th><th>NEM FLEURS ↑</th><th>DER ↓</th><th>CER ↓</th><th>NEM-norm ↑</th></tr></thead>
+<thead><tr><th>Rank</th><th>System</th><th>NEM ↑</th><th>NEM Syn ↑</th><th>NEM FLEURS ↑</th><th>NEM_strict ↑</th><th>ItemAcc ↑</th><th>DER ↓</th><th>CER ↓</th></tr></thead>
 <tbody>
-<tr><td class="rank">1</td><td class="sys">whisper-large-v3-turbo + NumPrompt + K-ITN <span class="tag tag-prop">Proposed</span></td><td class="num strong">84.9</td><td class="num">88.3</td><td class="num">77.2</td><td class="num">4.8</td><td class="num">4.9</td><td class="num">86.0</td></tr>
-<tr><td class="rank">2</td><td class="sys">whisper-large-v3 + K-ITN <span class="tag tag-prop">Proposed</span></td><td class="num strong">83.0</td><td class="num">86.0</td><td class="num">76.5</td><td class="num">5.0</td><td class="num">4.9</td><td class="num">84.2</td></tr>
-<tr><td class="rank">3</td><td class="sys">whisper-large-v3-turbo + K-ITN <span class="tag tag-prop">Proposed</span></td><td class="num strong">82.8</td><td class="num">87.0</td><td class="num">73.5</td><td class="num">5.4</td><td class="num">5.1</td><td class="num">83.9</td></tr>
-<tr><td class="rank">4</td><td class="sys">whisper-medium + K-ITN <span class="tag tag-prop">Proposed</span></td><td class="num strong">82.3</td><td class="num">79.7</td><td class="num">88.2</td><td class="num">4.9</td><td class="num">5.3</td><td class="num">83.5</td></tr>
-<tr><td class="rank">5</td><td class="sys">whisper-medium <span class="tag tag-base">Baseline</span></td><td class="num strong">72.9</td><td class="num">65.3</td><td class="num">89.7</td><td class="num">10.0</td><td class="num">6.7</td><td class="num">83.5</td></tr>
-<tr><td class="rank">6</td><td class="sys">whisper-large-v3-turbo + NumPrompt <span class="tag tag-prop">Proposed</span></td><td class="num strong">71.6</td><td class="num">73.3</td><td class="num">67.6</td><td class="num">12.2</td><td class="num">6.9</td><td class="num">86.0</td></tr>
-<tr><td class="rank">7</td><td class="sys">whisper-small + NumPrompt + K-ITN <span class="tag tag-prop">Proposed</span></td><td class="num strong">68.8</td><td class="num">64.0</td><td class="num">79.4</td><td class="num">12.2</td><td class="num">9.5</td><td class="num">69.5</td></tr>
-<tr><td class="rank">8</td><td class="sys">whisper-small + K-ITN <span class="tag tag-prop">Proposed</span></td><td class="num strong">68.6</td><td class="num">63.0</td><td class="num">80.9</td><td class="num">10.0</td><td class="num">8.1</td><td class="num">69.5</td></tr>
-<tr><td class="rank">9</td><td class="sys">whisper-large-v3-turbo <span class="tag tag-base">Baseline</span></td><td class="num strong">67.7</td><td class="num">71.0</td><td class="num">60.3</td><td class="num">13.9</td><td class="num">7.4</td><td class="num">83.9</td></tr>
-<tr><td class="rank">10</td><td class="sys">whisper-large-v3 <span class="tag tag-base">Baseline</span></td><td class="num strong">64.7</td><td class="num">66.7</td><td class="num">60.3</td><td class="num">14.3</td><td class="num">7.4</td><td class="num">84.2</td></tr>
-<tr><td class="rank">11</td><td class="sys">whisper-small + NumPrompt <span class="tag tag-prop">Proposed</span></td><td class="num strong">61.0</td><td class="num">52.7</td><td class="num">79.4</td><td class="num">14.7</td><td class="num">10.5</td><td class="num">69.5</td></tr>
-<tr><td class="rank">12</td><td class="sys">whisper-small <span class="tag tag-base">Baseline</span></td><td class="num strong">59.6</td><td class="num">50.0</td><td class="num">80.9</td><td class="num">13.4</td><td class="num">9.3</td><td class="num">69.5</td></tr>
-<tr><td class="rank">13</td><td class="sys">whisper-base + K-ITN <span class="tag tag-prop">Proposed</span></td><td class="num strong">47.7</td><td class="num">38.7</td><td class="num">67.6</td><td class="num">40.4</td><td class="num">21.1</td><td class="num">48.2</td></tr>
-<tr><td class="rank">14</td><td class="sys">whisper-base <span class="tag tag-base">Baseline</span></td><td class="num strong">38.3</td><td class="num">25.3</td><td class="num">66.9</td><td class="num">44.2</td><td class="num">22.4</td><td class="num">48.2</td></tr>
-<tr><td class="rank">15</td><td class="sys">wav2vec2-xlsr-ko + K-ITN <span class="tag tag-prop">Proposed</span></td><td class="num strong">36.5</td><td class="num">35.7</td><td class="num">38.2</td><td class="num">45.3</td><td class="num">25.8</td><td class="num">36.7</td></tr>
-<tr><td class="rank">16</td><td class="sys">whisper-tiny + K-ITN <span class="tag tag-prop">Proposed</span></td><td class="num strong">28.7</td><td class="num">22.7</td><td class="num">41.9</td><td class="num">56.0</td><td class="num">29.1</td><td class="num">28.9</td></tr>
-<tr><td class="rank">17</td><td class="sys">whisper-tiny <span class="tag tag-base">Baseline</span></td><td class="num strong">20.2</td><td class="num">10.7</td><td class="num">41.2</td><td class="num">65.2</td><td class="num">31.6</td><td class="num">28.9</td></tr>
-<tr><td class="rank">18</td><td class="sys">wav2vec2-xlsr-ko <span class="tag tag-base">Baseline</span></td><td class="num strong">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">100.0</td><td class="num">39.2</td><td class="num">36.7</td></tr>
+<tr><td class="rank">1</td><td class="sys">whisper-large-v3-turbo + NumPrompt + K-ITN <span class="tag tag-prop">Proposed</span></td><td class="num strong">91.1</td><td class="num">88.7</td><td class="num">96.3</td><td class="num">85.1</td><td class="num">93.7</td><td class="num">4.8</td><td class="num">4.9</td></tr>
+<tr><td class="rank">2</td><td class="sys">whisper-large-v3-turbo + NumPrompt <span class="tag tag-prop">Proposed</span></td><td class="num strong">91.1</td><td class="num">88.7</td><td class="num">96.3</td><td class="num">72.0</td><td class="num">93.7</td><td class="num">12.2</td><td class="num">6.9</td></tr>
+<tr><td class="rank">3</td><td class="sys">whisper-large-v3 + K-ITN <span class="tag tag-prop">Proposed</span></td><td class="num strong">90.6</td><td class="num">87.3</td><td class="num">97.8</td><td class="num">83.9</td><td class="num">93.4</td><td class="num">4.9</td><td class="num">4.9</td></tr>
+<tr><td class="rank">4</td><td class="sys">whisper-large-v3 <span class="tag tag-base">Baseline</span></td><td class="num strong">90.6</td><td class="num">87.3</td><td class="num">97.8</td><td class="num">64.7</td><td class="num">93.4</td><td class="num">14.3</td><td class="num">7.4</td></tr>
+<tr><td class="rank">5</td><td class="sys">whisper-large-v3-turbo + K-ITN <span class="tag tag-prop">Proposed</span></td><td class="num strong">90.4</td><td class="num">88.0</td><td class="num">95.6</td><td class="num">83.7</td><td class="num">93.2</td><td class="num">5.3</td><td class="num">5.1</td></tr>
+<tr><td class="rank">6</td><td class="sys">whisper-large-v3-turbo <span class="tag tag-base">Baseline</span></td><td class="num strong">90.4</td><td class="num">88.0</td><td class="num">95.6</td><td class="num">67.9</td><td class="num">93.2</td><td class="num">13.9</td><td class="num">7.4</td></tr>
+<tr><td class="rank">7</td><td class="sys">whisper-medium + K-ITN <span class="tag tag-prop">Proposed</span></td><td class="num strong">86.7</td><td class="num">81.0</td><td class="num">99.3</td><td class="num">82.8</td><td class="num">90.2</td><td class="num">4.9</td><td class="num">5.3</td></tr>
+<tr><td class="rank">8</td><td class="sys">whisper-medium <span class="tag tag-base">Baseline</span></td><td class="num strong">86.7</td><td class="num">81.0</td><td class="num">99.3</td><td class="num">73.4</td><td class="num">90.2</td><td class="num">10.0</td><td class="num">6.7</td></tr>
+<tr><td class="rank">9</td><td class="sys">whisper-small + K-ITN <span class="tag tag-prop">Proposed</span></td><td class="num strong">74.1</td><td class="num">67.3</td><td class="num">89.0</td><td class="num">70.0</td><td class="num">82.5</td><td class="num">9.0</td><td class="num">7.9</td></tr>
+<tr><td class="rank">10</td><td class="sys">whisper-small <span class="tag tag-base">Baseline</span></td><td class="num strong">74.1</td><td class="num">67.3</td><td class="num">89.0</td><td class="num">59.9</td><td class="num">82.5</td><td class="num">13.4</td><td class="num">9.3</td></tr>
+<tr><td class="rank">11</td><td class="sys">whisper-small + NumPrompt + K-ITN <span class="tag tag-prop">Proposed</span></td><td class="num strong">72.0</td><td class="num">65.7</td><td class="num">86.0</td><td class="num">69.3</td><td class="num">81.5</td><td class="num">11.3</td><td class="num">9.4</td></tr>
+<tr><td class="rank">12</td><td class="sys">whisper-small + NumPrompt <span class="tag tag-prop">Proposed</span></td><td class="num strong">71.8</td><td class="num">65.3</td><td class="num">86.0</td><td class="num">61.2</td><td class="num">81.4</td><td class="num">14.7</td><td class="num">10.5</td></tr>
+<tr><td class="rank">13</td><td class="sys">wav2vec2-xlsr-ko + K-ITN <span class="tag tag-prop">Proposed</span></td><td class="num strong">55.3</td><td class="num">49.0</td><td class="num">69.1</td><td class="num">43.1</td><td class="num">66.6</td><td class="num">43.5</td><td class="num">25.4</td></tr>
+<tr><td class="rank">14</td><td class="sys">wav2vec2-xlsr-ko <span class="tag tag-base">Baseline</span></td><td class="num strong">55.3</td><td class="num">49.0</td><td class="num">69.1</td><td class="num">0.0</td><td class="num">67.0</td><td class="num">100.0</td><td class="num">39.2</td></tr>
+<tr><td class="rank">15</td><td class="sys">whisper-base + K-ITN <span class="tag tag-prop">Proposed</span></td><td class="num strong">50.5</td><td class="num">40.0</td><td class="num">73.5</td><td class="num">48.6</td><td class="num">66.4</td><td class="num">39.1</td><td class="num">20.9</td></tr>
+<tr><td class="rank">16</td><td class="sys">whisper-base <span class="tag tag-base">Baseline</span></td><td class="num strong">50.5</td><td class="num">40.0</td><td class="num">73.5</td><td class="num">38.5</td><td class="num">66.2</td><td class="num">44.2</td><td class="num">22.4</td></tr>
+<tr><td class="rank">17</td><td class="sys">whisper-tiny + K-ITN <span class="tag tag-prop">Proposed</span></td><td class="num strong">30.3</td><td class="num">22.3</td><td class="num">47.8</td><td class="num">29.4</td><td class="num">51.1</td><td class="num">55.8</td><td class="num">29.1</td></tr>
+<tr><td class="rank">18</td><td class="sys">whisper-tiny <span class="tag tag-base">Baseline</span></td><td class="num strong">30.3</td><td class="num">22.3</td><td class="num">47.8</td><td class="num">20.6</td><td class="num">51.1</td><td class="num">65.2</td><td class="num">31.6</td></tr>
 </tbody></table></div>
-<p class="note">모든 시스템은 같은 평가 데이터와 같은 채점 코드로 평가했습니다. 순위는 전체 NEM 기준이며, 같으면 DER이 낮은 순서입니다. 단위는 %입니다.</p>
+<p class="note">모든 시스템은 같은 평가 데이터와 같은 채점 코드로 평가했습니다. 순위는 전체 NEM 기준이며, 같으면 DER이 낮은 순서입니다. 단위는 %입니다. 중간 발표 이후 주 지표를 표기 기준에서 값 기준으로 바꿨으며, 이전 기준은 NEM_strict로 함께 보고합니다.</p>
 <h3>Key Findings</h3>
 <div class="grid3">
-<div class="method"><div class="head">CER로는 보이지 않는 오류</div><p>whisper-large-v3는 CER 7.4%로 낮지만 NEM은 64.7%입니다. 숫자가 들어간 발화 3개 중 1개 이상에서 숫자를 정확히 받아쓰지 못했습니다.</p></div>
-<div class="method"><div class="head">큰 모델이 항상 낫지는 않다</div><p>그대로의 출력에서는 whisper-medium(NEM 72.9)이 large-v3(64.7)보다 높습니다. large 계열은 금액을 <code>6,700만 원</code>처럼 혼합 표기로 쓰는 경향이 강해 금액 NEM이 28.3%에 그쳤습니다.</p></div>
-<div class="method"><div class="head">K-ITN의 효과</div><p>K-ITN 적용 후 large-v3의 금액 NEM은 28.3% → 96.7%, 발음형으로 출력하는 wav2vec2는 전체 NEM 0.0% → 36.5%로 올랐습니다.</p></div>
-<div class="method"><div class="head">NumPrompt의 효과</div><p>추가 학습 없이 프롬프트만으로 large-v3-turbo의 NEM이 67.7% → 71.6%로 올랐고, K-ITN과 결합한 시스템이 84.9%로 1위입니다.</p></div>
-<div class="method"><div class="head">가장 어려운 유형: 자릿수 읽기</div><p>전화번호와 계좌번호는 최고 성능도 각각 78.3%, 76.7%입니다. 자릿수 누락·치환(예: <code>5881 → 588</code>) 같은 인식 오류라 후처리로는 고칠 수 없으며, 향후 과제로 남습니다.</p></div>
-<div class="method"><div class="head">평가 데이터 표기의 한계</div><p>FLEURS 정답에는 <code>4만 명</code>처럼 혼합 표기가 섞여 있어, K-ITN이 이를 40000으로 바꾸면 NEM에서 오답이 됩니다. 이런 표기 차이는 NEM-norm에서 정답과 예측을 함께 정규화해 따로 진단합니다.</p></div>
+<div class="method"><div class="head">표기 차이가 오답의 절반 이상</div><p>표기 기준(NEM_strict)으로 오답이던 발화 중 large-v3-turbo는 140개 중 98개, large-v3는 154개 중 113개가 값으로는 정답이었습니다. 금액을 <code>6,700만 원</code>처럼 쓰거나 FLEURS 문장의 숫자를 <code>팔십 킬로미터</code>처럼 한글로 쓴 경우가 대부분입니다. 값 기준으로 보면 large-v3의 NEM은 64.7%가 아니라 90.6%입니다.</p></div>
+<div class="method"><div class="head">모델 순위도 바뀐다</div><p>표기 기준에서는 whisper-medium(73.4)이 large-v3(64.7)보다 높았지만, 값 기준에서는 large-v3(90.6)가 medium(86.7)보다 높습니다. 차이는 인식 능력이 아니라 숫자 표기 습관에서 나온 것이었습니다.</p></div>
+<div class="method"><div class="head">K-ITN: 값은 그대로, 표기만</div><p>K-ITN은 값 기준 NEM을 떨어뜨리지 않으면서(large-v3 90.6 → 90.6), 바로 시스템에 넣을 수 있는 표기 비율을 크게 올립니다(NEM_strict 64.7 → 83.9, wav2vec2 0.0 → 43.1).</p></div>
+<div class="method"><div class="head">NumPrompt: 모델 크기에 따라 다르다</div><p>large-v3-turbo는 NEM 90.4 → 91.1, NEM_strict 67.9 → 72.0로 올랐지만, small은 NEM 74.1 → 71.8로 오히려 떨어졌습니다. 표기가 아니라 인식 자체가 나빠진 것으로, 계좌번호 NEM이 35.0 → 21.7로 내려갔습니다.</p></div>
+<div class="method"><div class="head">가장 어려운 유형: 자릿수 읽기</div><p>전화번호와 계좌번호는 최고 성능도 각각 81.7%, 76.7%입니다. 자릿수 누락·치환(예: <code>5881 → 588</code>) 같은 실제 인식 오류라 후처리로는 고칠 수 없으며, 향후 과제로 남습니다.</p></div>
+<div class="method"><div class="head">규칙 보강의 안전장치</div><p>값 기준 평가로 K-ITN이 맞던 숫자를 망가뜨리는 경우(<code>5347 만나요 → 53470000나요</code>, <code>열 다섯 개 → 열 5개</code> 등)를 찾아 고쳤습니다. 전체 예측 기준 54개 발화에서 0개로 줄었고, 회귀 테스트로 계속 검사합니다.</p></div>
 </div>
 
 <h3>유형별 NEM</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>System</th><th>전화번호</th><th>계좌번호</th><th>금액</th><th>날짜·시간</th><th>고유어 수량</th><th>FLEURS</th></tr></thead>
 <tbody>
-<tr><td class="sys">whisper-large-v3-turbo + NumPrompt + K-ITN</td><td class="num">68.3</td><td class="num">76.7</td><td class="num">98.3</td><td class="num">98.3</td><td class="num">100.0</td><td class="num">77.2</td></tr>
-<tr><td class="sys">whisper-large-v3 + K-ITN</td><td class="num">78.3</td><td class="num">60.0</td><td class="num">96.7</td><td class="num">96.7</td><td class="num">98.3</td><td class="num">76.5</td></tr>
-<tr><td class="sys">whisper-large-v3-turbo + K-ITN</td><td class="num">65.0</td><td class="num">75.0</td><td class="num">98.3</td><td class="num">98.3</td><td class="num">98.3</td><td class="num">73.5</td></tr>
-<tr><td class="sys">whisper-medium + K-ITN</td><td class="num">56.7</td><td class="num">50.0</td><td class="num">95.0</td><td class="num">98.3</td><td class="num">98.3</td><td class="num">88.2</td></tr>
-<tr><td class="sys">whisper-medium</td><td class="num">56.7</td><td class="num">50.0</td><td class="num">35.0</td><td class="num">98.3</td><td class="num">86.7</td><td class="num">89.7</td></tr>
-<tr><td class="sys">whisper-large-v3-turbo + NumPrompt</td><td class="num">68.3</td><td class="num">76.7</td><td class="num">25.0</td><td class="num">98.3</td><td class="num">98.3</td><td class="num">67.6</td></tr>
-<tr><td class="sys">whisper-small + NumPrompt + K-ITN</td><td class="num">33.3</td><td class="num">16.7</td><td class="num">83.3</td><td class="num">90.0</td><td class="num">96.7</td><td class="num">79.4</td></tr>
-<tr><td class="sys">whisper-small + K-ITN</td><td class="num">31.7</td><td class="num">26.7</td><td class="num">86.7</td><td class="num">81.7</td><td class="num">88.3</td><td class="num">80.9</td></tr>
-<tr><td class="sys">whisper-large-v3-turbo</td><td class="num">65.0</td><td class="num">75.0</td><td class="num">26.7</td><td class="num">98.3</td><td class="num">90.0</td><td class="num">60.3</td></tr>
-<tr><td class="sys">whisper-large-v3</td><td class="num">78.3</td><td class="num">60.0</td><td class="num">28.3</td><td class="num">96.7</td><td class="num">70.0</td><td class="num">60.3</td></tr>
-<tr><td class="sys">whisper-small + NumPrompt</td><td class="num">35.0</td><td class="num">16.7</td><td class="num">28.3</td><td class="num">90.0</td><td class="num">93.3</td><td class="num">79.4</td></tr>
-<tr><td class="sys">whisper-small</td><td class="num">36.7</td><td class="num">26.7</td><td class="num">25.0</td><td class="num">81.7</td><td class="num">80.0</td><td class="num">80.9</td></tr>
-<tr><td class="sys">whisper-base + K-ITN</td><td class="num">5.0</td><td class="num">0.0</td><td class="num">75.0</td><td class="num">56.7</td><td class="num">56.7</td><td class="num">67.6</td></tr>
-<tr><td class="sys">whisper-base</td><td class="num">6.7</td><td class="num">0.0</td><td class="num">25.0</td><td class="num">55.0</td><td class="num">40.0</td><td class="num">66.9</td></tr>
-<tr><td class="sys">wav2vec2-xlsr-ko + K-ITN</td><td class="num">0.0</td><td class="num">1.7</td><td class="num">86.7</td><td class="num">68.3</td><td class="num">21.7</td><td class="num">38.2</td></tr>
-<tr><td class="sys">whisper-tiny + K-ITN</td><td class="num">3.3</td><td class="num">0.0</td><td class="num">51.7</td><td class="num">26.7</td><td class="num">31.7</td><td class="num">41.9</td></tr>
-<tr><td class="sys">whisper-tiny</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">8.3</td><td class="num">26.7</td><td class="num">18.3</td><td class="num">41.2</td></tr>
-<tr><td class="sys">wav2vec2-xlsr-ko</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td></tr>
+<tr><td class="sys">whisper-large-v3-turbo + NumPrompt + K-ITN</td><td class="num">71.7</td><td class="num">76.7</td><td class="num">98.3</td><td class="num">98.3</td><td class="num">98.3</td><td class="num">96.3</td></tr>
+<tr><td class="sys">whisper-large-v3-turbo + NumPrompt</td><td class="num">71.7</td><td class="num">76.7</td><td class="num">98.3</td><td class="num">98.3</td><td class="num">98.3</td><td class="num">96.3</td></tr>
+<tr><td class="sys">whisper-large-v3 + K-ITN</td><td class="num">81.7</td><td class="num">61.7</td><td class="num">96.7</td><td class="num">96.7</td><td class="num">100.0</td><td class="num">97.8</td></tr>
+<tr><td class="sys">whisper-large-v3</td><td class="num">81.7</td><td class="num">61.7</td><td class="num">96.7</td><td class="num">96.7</td><td class="num">100.0</td><td class="num">97.8</td></tr>
+<tr><td class="sys">whisper-large-v3-turbo + K-ITN</td><td class="num">68.3</td><td class="num">75.0</td><td class="num">98.3</td><td class="num">98.3</td><td class="num">100.0</td><td class="num">95.6</td></tr>
+<tr><td class="sys">whisper-large-v3-turbo</td><td class="num">68.3</td><td class="num">75.0</td><td class="num">98.3</td><td class="num">98.3</td><td class="num">100.0</td><td class="num">95.6</td></tr>
+<tr><td class="sys">whisper-medium + K-ITN</td><td class="num">60.0</td><td class="num">53.3</td><td class="num">95.0</td><td class="num">98.3</td><td class="num">98.3</td><td class="num">99.3</td></tr>
+<tr><td class="sys">whisper-medium</td><td class="num">60.0</td><td class="num">53.3</td><td class="num">95.0</td><td class="num">98.3</td><td class="num">98.3</td><td class="num">99.3</td></tr>
+<tr><td class="sys">whisper-small + K-ITN</td><td class="num">41.7</td><td class="num">35.0</td><td class="num">86.7</td><td class="num">81.7</td><td class="num">91.7</td><td class="num">89.0</td></tr>
+<tr><td class="sys">whisper-small</td><td class="num">41.7</td><td class="num">35.0</td><td class="num">86.7</td><td class="num">81.7</td><td class="num">91.7</td><td class="num">89.0</td></tr>
+<tr><td class="sys">whisper-small + NumPrompt + K-ITN</td><td class="num">36.7</td><td class="num">21.7</td><td class="num">83.3</td><td class="num">90.0</td><td class="num">96.7</td><td class="num">86.0</td></tr>
+<tr><td class="sys">whisper-small + NumPrompt</td><td class="num">36.7</td><td class="num">21.7</td><td class="num">81.7</td><td class="num">90.0</td><td class="num">96.7</td><td class="num">86.0</td></tr>
+<tr><td class="sys">wav2vec2-xlsr-ko + K-ITN</td><td class="num">1.7</td><td class="num">3.3</td><td class="num">86.7</td><td class="num">91.7</td><td class="num">61.7</td><td class="num">69.1</td></tr>
+<tr><td class="sys">wav2vec2-xlsr-ko</td><td class="num">1.7</td><td class="num">3.3</td><td class="num">86.7</td><td class="num">91.7</td><td class="num">61.7</td><td class="num">69.1</td></tr>
+<tr><td class="sys">whisper-base + K-ITN</td><td class="num">10.0</td><td class="num">0.0</td><td class="num">75.0</td><td class="num">56.7</td><td class="num">58.3</td><td class="num">73.5</td></tr>
+<tr><td class="sys">whisper-base</td><td class="num">10.0</td><td class="num">1.7</td><td class="num">73.3</td><td class="num">56.7</td><td class="num">58.3</td><td class="num">73.5</td></tr>
+<tr><td class="sys">whisper-tiny + K-ITN</td><td class="num">3.3</td><td class="num">0.0</td><td class="num">51.7</td><td class="num">26.7</td><td class="num">30.0</td><td class="num">47.8</td></tr>
+<tr><td class="sys">whisper-tiny</td><td class="num">3.3</td><td class="num">0.0</td><td class="num">51.7</td><td class="num">26.7</td><td class="num">30.0</td><td class="num">47.8</td></tr>
 </tbody></table></div>
 </section>
 
@@ -321,12 +330,13 @@ footer { margin-top: 56px; padding: 26px 0; background: var(--hero); color: var(
 <div class="table-wrap"><table>
 <thead><tr><th>유형</th><th>정답</th><th>Baseline 출력</th><th>+ K-ITN</th></tr></thead>
 <tbody>
-<tr><td>전화번호</td><td>수빈 씨 번호가 010-5881-3998 맞나요?</td><td>수빈 씨 번호가 010-588-3998 맞나요? <span class="tag tag-bad">오답</span></td><td>수빈 씨 번호가 010-588-3998 맞나요? <span class="tag tag-bad">오답</span></td></tr>
-<tr><td>계좌번호</td><td>계좌번호는 우리은행 8556-898-329822입니다.</td><td>계좌번호는 우리은행 8556-898-32982입니다. <span class="tag tag-bad">오답</span></td><td>계좌번호는 우리은행 8556-898-32982입니다. <span class="tag tag-bad">오답</span></td></tr>
-<tr><td>금액</td><td>결제하실 금액은 67,000,000원입니다.</td><td>결제하실 금액은 6,700만 원입니다. <span class="tag tag-bad">오답</span></td><td>결제하실 금액은 67000000원입니다. <span class="tag tag-ok">정답</span></td></tr>
-<tr><td>날짜·시간</td><td>2030년 3월 11일에 만나요.</td><td>2030년 3월 10일 이래 만나요. <span class="tag tag-bad">오답</span></td><td>2030년 3월 10일 이래 만나요. <span class="tag tag-bad">오답</span></td></tr>
-<tr><td>고유어 수량</td><td>의자 15개를 샀어요.</td><td>의자 열다섯 개를 샀어요. <span class="tag tag-bad">오답</span></td><td>의자 15개를 샀어요. <span class="tag tag-ok">정답</span></td></tr>
+<tr><td>전화번호</td><td>수빈 씨 번호가 010-5881-3998 맞나요?</td><td>수빈 씨 번호가 010-588-3998 맞나요? <span class="tag tag-bad">NEM ✗</span> <span class="tag tag-bad">strict ✗</span></td><td>수빈 씨 번호가 010-588-3998 맞나요? <span class="tag tag-bad">NEM ✗</span> <span class="tag tag-bad">strict ✗</span></td></tr>
+<tr><td>계좌번호</td><td>계좌번호는 우리은행 8556-898-329822입니다.</td><td>계좌번호는 우리은행 8556-898-32982입니다. <span class="tag tag-bad">NEM ✗</span> <span class="tag tag-bad">strict ✗</span></td><td>계좌번호는 우리은행 8556-898-32982입니다. <span class="tag tag-bad">NEM ✗</span> <span class="tag tag-bad">strict ✗</span></td></tr>
+<tr><td>금액</td><td>결제하실 금액은 67,000,000원입니다.</td><td>결제하실 금액은 6,700만 원입니다. <span class="tag tag-ok">NEM ✓</span> <span class="tag tag-bad">strict ✗</span></td><td>결제하실 금액은 67000000원입니다. <span class="tag tag-ok">NEM ✓</span> <span class="tag tag-ok">strict ✓</span></td></tr>
+<tr><td>날짜·시간</td><td>2030년 3월 11일에 만나요.</td><td>2030년 3월 10일 이래 만나요. <span class="tag tag-bad">NEM ✗</span> <span class="tag tag-bad">strict ✗</span></td><td>2030년 3월 10일 이래 만나요. <span class="tag tag-bad">NEM ✗</span> <span class="tag tag-bad">strict ✗</span></td></tr>
+<tr><td>고유어 수량</td><td>의자 15개를 샀어요.</td><td>의자 열다섯 개를 샀어요. <span class="tag tag-ok">NEM ✓</span> <span class="tag tag-bad">strict ✗</span></td><td>의자 15개를 샀어요. <span class="tag tag-ok">NEM ✓</span> <span class="tag tag-ok">strict ✓</span></td></tr>
 </tbody></table></div>
+<p class="note">금액과 고유어 수량은 Baseline도 값은 맞혔고(NEM ✓) 표기만 달랐습니다(strict ✗). K-ITN은 이 표기를 고칩니다. 전화번호·계좌번호·날짜는 숫자를 잘못 들은 오류라 K-ITN으로도 고칠 수 없습니다.</p>
 </section>
 
 <section id="references">
@@ -335,9 +345,11 @@ footer { margin-top: 56px; padding: 26px 0; background: var(--hero); color: var(
 <div class="links">
 <a class="link" href="https://github.com/JinsooKim0118/K-NumASR" target="_blank" rel="noopener"><div class="k">REPOSITORY</div><div class="v">K-NumASR ↗</div><div class="d">전체 코드, 데이터, 결과</div></a>
 <a class="link" href="https://github.com/JinsooKim0118/K-NumASR/blob/main/scripts/run_asr.py" target="_blank" rel="noopener"><div class="k">BASELINE</div><div class="v">run_asr.py ↗</div><div class="d">Whisper / wav2vec2 추론, NumPrompt</div></a>
-<a class="link" href="https://github.com/JinsooKim0118/K-NumASR/tree/main/data" target="_blank" rel="noopener"><div class="k">DATASET</div><div class="v">data/ ↗</div><div class="d">평가 음성과 정답 (metadata.csv)</div></a>
-<a class="link" href="https://github.com/JinsooKim0118/K-NumASR/blob/main/scripts/evaluate.py" target="_blank" rel="noopener"><div class="k">EVALUATION</div><div class="v">evaluate.py ↗</div><div class="d">NEM, DER, CER 계산과 리더보드 생성</div></a>
+<a class="link" href="https://github.com/JinsooKim0118/K-NumASR/tree/main/data" target="_blank" rel="noopener"><div class="k">DATASET</div><div class="v">data/ ↗</div><div class="d">평가 음성, 정답 문장(metadata.csv), 정답 숫자 값(numbers.jsonl)</div></a>
+<a class="link" href="https://github.com/JinsooKim0118/K-NumASR/blob/main/scripts/evaluate.py" target="_blank" rel="noopener"><div class="k">EVALUATION</div><div class="v">evaluate.py ↗</div><div class="d">NEM, NEM_strict, ItemAcc, DER, CER 계산과 리더보드 생성</div></a>
+<a class="link" href="https://github.com/JinsooKim0118/K-NumASR/blob/main/knumasr/value_match.py" target="_blank" rel="noopener"><div class="k">EVALUATION</div><div class="v">value_match.py ↗</div><div class="d">값 기준 숫자 매칭 (Value-NEM)</div></a>
 <a class="link" href="https://github.com/JinsooKim0118/K-NumASR/blob/main/knumasr/itn.py" target="_blank" rel="noopener"><div class="k">METHOD</div><div class="v">K-ITN ↗</div><div class="d">한국어 숫자 ITN 구현</div></a>
+<a class="link" href="https://github.com/JinsooKim0118/K-NumASR/tree/main/tests" target="_blank" rel="noopener"><div class="k">TESTS</div><div class="v">tests/ ↗</div><div class="d">채점 규칙과 K-ITN 값 보존 회귀 테스트</div></a>
 <a class="link" href="https://github.com/JinsooKim0118/K-NumASR/blob/main/notebooks/K_NumASR_Colab.ipynb" target="_blank" rel="noopener"><div class="k">REPRODUCE</div><div class="v">Colab Notebook ↗</div><div class="d">데이터 구축부터 리더보드까지 한 번에 실행</div></a>
 </div>
 <h3>References</h3>
